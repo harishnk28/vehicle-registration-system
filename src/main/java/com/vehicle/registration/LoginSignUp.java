@@ -15,12 +15,14 @@ public class LoginSignUp {
 
     public boolean signUp(String name, String emailId, String password) {
         if (users.containsKey(emailId)) {
+            System.out.println("User already exists.");
             return false; // User already exists
         }
         users.put(emailId, password);
         this.name = name;
         this.emailId = emailId;
         this.password = password;
+        System.out.println("Sign up successful for " + name);
         return true;
     }
 }

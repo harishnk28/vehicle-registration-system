@@ -32,9 +32,15 @@ pipeline {
             }
         }
 
+        stage('Docker Run') {
+            steps {
+                sh 'docker run -d --name app-container -p 8080:8080 vehicle-registration-system'
+            }
+        }
+
         stage('Deploy') {
             steps {
-                sh 'echo "Deploying container to production"'
+                sh 'echo "Container deployed and running"'
             }
         }
     }

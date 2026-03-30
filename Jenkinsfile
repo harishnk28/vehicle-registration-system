@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/your-repo/vehicle-registration-system.git'
+                git 'https://github.com/harishnk28/vehicle-registration-system.git'
             }
         }
 
@@ -22,14 +22,19 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh 'mvn package'
+                sh 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t vehicle-registration-system .'
             }
         }
 
         stage('Deploy') {
             steps {
-                // Deployment steps, e.g., copy jar to server
-                sh 'echo "Deploying to production"'
+                sh 'echo "Deploying container to production"'
             }
         }
     }

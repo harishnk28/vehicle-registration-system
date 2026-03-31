@@ -1,12 +1,9 @@
-FROM openjdk:21-jdk-slim
+FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-COPY pom.xml .
-COPY src ./src
-
-RUN apt-get update && apt-get install -y maven && mvn clean package -DskipTests
+COPY target/vehicle-registration-system-1.0.0.jar app.jar
 
 EXPOSE 8080
 
-CMD ["java", "-jar", "target/vehicle-registration-system-1.0.0.jar"]
+CMD ["java", "-jar", "app.jar"]

@@ -1,7 +1,12 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven'   // ✅ Uses Maven configured in Jenkins
+    }
+
     stages {
+
         stage('Checkout') {
             steps {
                 git 'https://github.com/harishnk28/vehicle-registration-system.git'
@@ -32,15 +37,24 @@ pipeline {
             }
         }
 
+        stage('Docker Cleanup') {
+            steps {
+                sh '''
+                docker rm -f app-container || true
+                '''
+            }
+        }
+
         stage('Docker Run') {
             steps {
-                sh 'docker run -d --name app-container -p 8080:8080 vehicle-registration-system'
+                // ⚠️ Use -it ONLY if console app, otherwise remove -it
+                sh 'docker run -it --name app-container vehicle-registration-system'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'echo "Container deployed and running"'
+                echo "Container deployed and running"
             }
         }
     }

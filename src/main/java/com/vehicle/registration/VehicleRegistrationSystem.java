@@ -10,6 +10,7 @@ public class VehicleRegistrationSystem {
 
         // Step 1: Sign Up
         System.out.println("\n--- Step 1: User Sign Up ---");
+        System.out.println("Devops project");
         System.out.print("Enter your name: ");
         String name = scanner.nextLine();
         System.out.print("Enter your email: ");

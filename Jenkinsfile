@@ -11,7 +11,9 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean install'
+                withMaven(maven: 'Maven') {
+                    sh 'mvn clean install'
+                }
             }
         }
 

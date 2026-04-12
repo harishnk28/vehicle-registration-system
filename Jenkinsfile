@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven'   // ✅ Uses Maven configured in Jenkins
+        maven 'Maven'
     }
 
     stages {
@@ -39,16 +39,13 @@ pipeline {
 
         stage('Docker Cleanup') {
             steps {
-                sh '''
-                docker rm -f app-container || true
-                '''
+                sh 'docker rm -f app-container || true'
             }
         }
 
         stage('Docker Run') {
             steps {
-                // ⚠️ Use -it ONLY if console app, otherwise remove -it
-                sh 'docker run -it --name app-container vehicle-registration-system'
+                sh 'docker run -d -p 8080:8080 --name app-container vehicle-registration-system'
             }
         }
 

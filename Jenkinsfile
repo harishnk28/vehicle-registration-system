@@ -11,9 +11,10 @@ pipeline {
 
         stage('Build') {
             steps {
-                withMaven(maven: 'Maven') {
-                    sh 'mvn clean install'
-                }
+                sh '''
+                export PATH=$PATH:/usr/share/maven/bin
+                mvn clean install
+                '''
             }
         }
 
